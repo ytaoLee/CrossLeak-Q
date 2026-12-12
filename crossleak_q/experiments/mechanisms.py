@@ -166,10 +166,10 @@ def main(argv=None):
     cache = load_selected(args)
     payload = {
         **run_metadata([args.seed]),
-        "m1_synergy": [],
-        "m2_dynamic_evolution": [],
-        "m3_reliability_topk": [],
-        "m4_robustness": {"label_noise": [], "class_skew": []},
+        "modality_progression": [],
+        "matched_dynamic_evolution": [],
+        "reliability_topk": [],
+        "robustness": {"label_noise": [], "class_skew": []},
         "weak_coupling_control": [],
     }
     for ds, (X, y, C) in cache.items():
@@ -177,19 +177,19 @@ def main(argv=None):
             for mit in args.mitigations:
                 env = simulate_leakage_environment(X, y, C, mit, args.seed)
                 if "synergy" in args.studies and mit in ("none", "seal_pad"):
-                    payload["m1_synergy"] += synergy_rows(ds, mit, env, args.seed)
+                    payload["modality_progression"] += synergy_rows(ds, mit, env, args.seed)
                 if "reliability" in args.studies:
-                    payload["m3_reliability_topk"].append(
+                    payload["reliability_topk"].append(
                         reliability_row(ds, mit, env, args.seed)
                     )
         if "dynamic" in args.studies:
-            payload["m2_dynamic_evolution"] += matched_dynamic_rows(
+            payload["matched_dynamic_evolution"] += matched_dynamic_rows(
                 ds, X, y, C, args.seed
             )
         if "robustness" in args.studies:
             values = robustness_rows(ds, X, y, C, args.seed)
             for key in values:
-                payload["m4_robustness"][key] += values[key]
+                payload["robustness"][key] += values[key]
         if "weak-coupling" in args.studies:
             payload["weak_coupling_control"] += weak_coupling_rows(
                 ds, X, y, C, args.seed, args.mitigations

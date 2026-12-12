@@ -17,7 +17,8 @@ htmlcov/
 /data/
 /datasets/
 /outputs/
-/results/
+/results/*
+!/results/nested_gating_diagnostic_summary.txt
 cache/
 .cache/
 *.npy

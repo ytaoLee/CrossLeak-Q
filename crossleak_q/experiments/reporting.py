@@ -52,11 +52,11 @@ def combine_parts(parts, metadata, scaling):
     ablation = {**metadata, **{key:sum([part[key] for part in parts],[]) for key in
                 ("ablation","anchor_sensitivity","padding_threshold")}, "scalability":scaling}
     deep = {**metadata, **{key:sum([part["deep"][key] for part in parts],[]) for key in
-            ("m1_synergy","m2_dynamic_evolution","m3_reliability_topk","weak_coupling_control","phase_timings")}}
-    deep["m4_robustness"] = {key:sum([part["deep"]["m4_robustness"][key] for part in parts],[])
+            ("modality_progression","matched_dynamic_evolution","reliability_topk","weak_coupling_control","phase_timings")}}
+    deep["robustness"] = {key:sum([part["deep"]["robustness"][key] for part in parts],[])
                              for key in ("label_noise","class_skew")}
-    ablation["anchor_noise"] = deep["m4_robustness"]["label_noise"]
-    ablation["class_skew"] = deep["m4_robustness"]["class_skew"]
+    ablation["anchor_noise"] = deep["robustness"]["label_noise"]
+    ablation["class_skew"] = deep["robustness"]["class_skew"]
     deep["serial_cold_scalability_timings"] = scaling
     deep["sparsification_rules"] = parts[0]["deep"]["sparsification_rules"]
     for row in scaling:
