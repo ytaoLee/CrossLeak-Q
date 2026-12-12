@@ -27,18 +27,37 @@ Core inference and simulation modules (`crossleak_q/engine.py`, `crossleak_q/pro
 
 ---
 
-## 2. Passive Task-Adapted Baseline Manifest & Fixed Hyperparameters
+## 2. Executed Baseline Adaptation Specifications
 
-All five comparators operate on the **exact same protected transcripts, anchor splits, and evaluation sets** as `CrossLeak-Q` (`300/300` trajectory/anchor hash receipts verified), with **zero evaluation-set hyperparameter tuning**. Third-party adaptation code is excluded from the public repository to avoid misrepresenting task-adapted surrogates as official native implementations; exact specifications sufficient for independent reproduction are listed below:
+The source-derived [Baseline Adaptation Specification](BASELINE_ADAPTATION_SPEC.md)
+is the executable-method reference. It gives complete algorithms, pinned estimator
+parameters, calibration and query-readout rules, local source identifiers and
+reimplementation pseudocode. The recorded five-comparator suite is:
 
-1. **`S-Leak*` (Adapted from IEEE TDSC'26):** IDF-weighted multi-modal bipartite query-record co-occurrence aggregation across protected SQL/Range/ANN incidence matrices with anchor-clamped query posteriors (`smoothing=0.20`, `L2` normalization) and argmax class readout. No post-hoc calibration.
-2. **`Mirage+*` (Adapted from IEEE TIFS'26):** Multi-modal frequency-profile and volume-rank similarity matching between protected query responses and anchor-estimated class volume/frequency signatures, aggregated across active views via normalized cosine similarity.
-3. **`REMIN*` (Passive Adaptation from NDSS'26):** Passive multi-dimensional range/incidence order-statistic and co-retrieval neighborhood estimator over protected responses, scoring non-anchor records via anchor-weighted kernel similarity without active query injection.
-4. **`ALERT*` (Adapted from USENIX Security'25):** Unsupervised **28-dimensional** feature vector constructed from the horizontally concatenated `5,000 × 20,000` protected SQL/Range/ANN/Dynamic leakage-graph adjacency matrix:
-   - **24-D randomized SVD** spectral embeddings (`n_components=24`, deterministic seed per run);
-   - **4-D standardized graph-degree features** (one per modality/dynamic channel).
-   - Classifier: `sklearn.ensemble.HistGradientBoostingClassifier(max_iter=80, max_depth=5, learning_rate=0.08, l2_regularization=1.0, random_state=seed)`.
-5. **`ALERT+OOF*` (Same-Budget Calibration Control):** Identical `ALERT*` 28-D features and `HistGradientBoostingClassifier` wrapped inside the **exact same 3-fold outer Platt–isotonic + scalar temperature calibration loop** as `CrossLeak-Q` (`180/180` outer-fold split IDs verified identical).
+| Comparator | Actual fitting input and model | Declared source-method context |
+|---|---|---|
+| S-Leak* | SQL only; smoothed anchor histograms, top-six pruning, 15 Jaccard/Hungarian updates; no IDF | IEEE TDSC 2026 task adaptation |
+| Mirage+* | SQL only; two volume/overlap features, KMeans and trimmed cluster aggregation | IEEE TIFS 2026 task adaptation |
+| REMIN* | Range only; eight-dimensional truncated SVD and 15-neighbor inverse-distance Euclidean KNN; no RBF bandwidth | NDSS 2026 passive task adaptation |
+| ALERT* | SQL/Range/ANN/Dynamic graphs; 24 spectral plus four degree features; histogram gradient boosting | USENIX Security 2025 task adaptation |
+| ALERT+OOF* | Same 28 ALERT features and raw predictor; same-anchor OOF correctness and temperature calibration | Calibration control |
+
+No implementation or measured result named Obfuscation-Aware was found; no
+equivalence to a recorded comparator is asserted. All five recorded comparators
+use the same protected environment, anchors and evaluation set, with zero
+evaluation-label hyperparameter searches. Their common query evaluator uses
+entropy-weighted record-to-query aggregation with QEQ disabled. ALERT+OOF*
+retains the raw ALERT* query predictions and record top-1 predictions.
+
+[Input receipts](../verification_artifacts/baseline_receipts/input_matches.csv)
+cover 300/300 comparator-case pairs. The
+[outer-fold receipts](../verification_artifacts/baseline_receipts/outer_fold_matches.csv)
+cover 180/180 ALERT+OOF* folds matched to stored Full folds.
+The [source/result receipt](../verification_artifacts/baseline_receipts/source_result_consistency.json)
+records source-hash agreement and exact agreement of 1800 comparator metric
+values with the stored main benchmark. These are task adaptations rather than
+official native-task reproductions; executable comparator code remains outside
+the public repository.
 
 ---
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "records": 5000,
+  "datasets": [
+    "CIFAR-10",
+    "COCO-CLIP",
+    "SIFT1M"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "update_intervals": [
+    1,
+    4,
+    8
+  ],
+  "ddof": 1,
+  "dataset_workers": 1,
+  "numerical_threads": 1,
+  "paired_cases": 45,
+  "reference_statistics_sha256": "134b86dd0a3b093b72ce87da103ff47b3507d381a14378ef7f9dacfca310ec68",
+  "source_aggregate_sha256": "7b2310472b6d2eede90575f91f61c0d987d730b845e2271fd25ae3df4e49f7b5",
+  "record_format": "one row per dataset/seed/interval, both arms; probabilities and accuracies retain unit scale",
+  "fold_evidence": "per-case counts and assertions extracted only after inspecting every recorded fold and counterfactual flag; complete new checks are executable with the public runner",
+  "source_record_hashes": "SHA-256 of original unmodified full records; full records are kept outside this repository"
+}

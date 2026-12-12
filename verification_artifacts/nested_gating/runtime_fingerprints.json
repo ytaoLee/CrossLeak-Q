@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "used_core_modules": [
+    {
+      "module": "crossleak_q/__init__.py",
+      "measurement_sha256": "b698bd84a20b2424b15bc952c8f4b48608cc3a9476e4cf1d34cd5349ad0c3d57",
+      "publication_workspace_sha256": "b698bd84a20b2424b15bc952c8f4b48608cc3a9476e4cf1d34cd5349ad0c3d57",
+      "byte_identical_at_publication": true,
+      "git_blob_lf_sha256": "b698bd84a20b2424b15bc952c8f4b48608cc3a9476e4cf1d34cd5349ad0c3d57"
+    },
+    {
+      "module": "crossleak_q/datasets.py",
+      "measurement_sha256": "fc8ef1203a6b1f82172e88a89a2791bc65a8febf4e04bef85f8cb076d59b4ecb",
+      "publication_workspace_sha256": "fc8ef1203a6b1f82172e88a89a2791bc65a8febf4e04bef85f8cb076d59b4ecb",
+      "byte_identical_at_publication": true,
+      "git_blob_lf_sha256": "fc8ef1203a6b1f82172e88a89a2791bc65a8febf4e04bef85f8cb076d59b4ecb"
+    },
+    {
+      "module": "crossleak_q/engine.py",
+      "measurement_sha256": "7d1fb63e7ca0ec684cf0098d53edaf4f7d29a9d851e7006bd22a363d3f905fcb",
+      "publication_workspace_sha256": "7d1fb63e7ca0ec684cf0098d53edaf4f7d29a9d851e7006bd22a363d3f905fcb",
+      "byte_identical_at_publication": true,
+      "git_blob_lf_sha256": "66e2fc35f87ae45aeedc15002d506d86f0bd4c0b387e0b2dc3a8838a2e2547b7"
+    },
+    {
+      "module": "crossleak_q/propagation.py",
+      "measurement_sha256": "93e5b7371392011c51836102bb9e8cb3e6e2fec28c55a2e639ec15c59c0406f4",
+      "publication_workspace_sha256": "93e5b7371392011c51836102bb9e8cb3e6e2fec28c55a2e639ec15c59c0406f4",
+      "byte_identical_at_publication": true,
+      "git_blob_lf_sha256": "93e5b7371392011c51836102bb9e8cb3e6e2fec28c55a2e639ec15c59c0406f4"
+    },
+    {
+      "module": "crossleak_q/runtime.py",
+      "measurement_sha256": "2f719c7781185ed1caf335cf16ba2ab93299ef4d2bacac7f3a03fecc49509099",
+      "publication_workspace_sha256": "2f719c7781185ed1caf335cf16ba2ab93299ef4d2bacac7f3a03fecc49509099",
+      "byte_identical_at_publication": true,
+      "git_blob_lf_sha256": "f034cf876f6cabb9402b41dc749b19bdeec07d643485e60e73c1550602871e6b"
+    },
+    {
+      "module": "crossleak_q/simulation.py",
+      "measurement_sha256": "0b545c0270ea5c472e12eeb6ed54bdb7663423d7d77a9f7cf46773db8182a0a9",
+      "publication_workspace_sha256": "0b545c0270ea5c472e12eeb6ed54bdb7663423d7d77a9f7cf46773db8182a0a9",
+      "byte_identical_at_publication": true,
+      "git_blob_lf_sha256": "0b545c0270ea5c472e12eeb6ed54bdb7663423d7d77a9f7cf46773db8182a0a9"
+    }
+  ],
+  "all_used_core_modules_byte_identical_at_publication": true,
+  "scope": "six core modules imported by the recorded gating experiment; package-wide byte identity is not claimed",
+  "unimported_export_wrapper_differences": [
+    {
+      "module": "crossleak_q/experiments/full_suite.py",
+      "measurement_sha256": "2523678208c7467262820576a62645e224930102d167452598659a2ba0911b45",
+      "publication_workspace_sha256": "716a0dfbde22abc423835b6181b1c0fa8daaddfaed199c80cbf88973424a48db",
+      "used_by_gating_diagnostic": false,
+      "change_scope": "descriptive result section names only; AST otherwise identical"
+    },
+    {
+      "module": "crossleak_q/experiments/mechanisms.py",
+      "measurement_sha256": "184e14f42d6955a0d4cf230a763d2c8364e04a3b6dd77bee83e49dc82d972563",
+      "publication_workspace_sha256": "fc10a641d19d5e542d11b8576dd882a7e4ffec141c4ec0201e7bd66171c89ab0",
+      "used_by_gating_diagnostic": false,
+      "change_scope": "descriptive result section names only; AST otherwise identical"
+    },
+    {
+      "module": "crossleak_q/experiments/reporting.py",
+      "measurement_sha256": "6a7ace552ca1bc29bc2b670b6cc64d8ae0cde59f42d830efbcb9d6dd0a19a757",
+      "publication_workspace_sha256": "8950654b6bd936e8e50cb29e9d0f5a21cbdfa8eeccb561427dc05bf9efffad21",
+      "used_by_gating_diagnostic": false,
+      "change_scope": "descriptive result section names only; AST otherwise identical"
+    }
+  ],
+  "diagnostic_source_sha256": "3a80ce82fac909159cb670b32bb4f3a11d1dbdadc9c48157bfbfcfa827bfcb8c",
+  "public_runner_lf_sha256": "0000eb1e9ece2e551ef5785ba3510700d35d7045d5adfa7e5e411e33311d3578",
+  "computational_definitions_ast_matches": 12,
+  "computation_identity_note": "metric-key spelling is neutralized; all compared function/class ASTs otherwise identical",
+  "dependencies": {
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "faiss-cpu": "1.16.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "python": "3.12.10",
+  "checkout_normalization": "measurement and publication workspace SHA-256 compare original bytes; Git checkout validation uses the separately recorded LF-content digest"
+}

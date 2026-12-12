@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "recorded five-comparator suite verified",
+  "recorded_methods": [
+    "S-Leak (adapted)",
+    "Mirage+ (adapted)",
+    "REMIN (passive adapted)",
+    "ALERT (adapted)",
+    "ALERT + OOF Cal. (adapted)"
+  ],
+  "display_aliases": {
+    "S-Leak*": "S-Leak (adapted)",
+    "Mirage+*": "Mirage+ (adapted)",
+    "REMIN*": "REMIN (passive adapted)",
+    "ALERT*": "ALERT (adapted)",
+    "ALERT+OOF*": "ALERT + OOF Cal. (adapted)"
+  },
+  "requested_label": {
+    "name": "Obfuscation-Aware*",
+    "implementation_found": false,
+    "recorded_result_found": false,
+    "mapping_to_recorded_method": "not established; no substitution or invented parameters"
+  },
+  "recorded_source_hashes_match": true,
+  "source_files": [
+    {
+      "source_identifier": "baselines/benchmark_revision.py",
+      "measurement_sha256": "477ed73bacca6295f14dd965028c7bb4d30260ea979484a3a1c5a6f05e6133e0",
+      "current_sha256": "477ed73bacca6295f14dd965028c7bb4d30260ea979484a3a1c5a6f05e6133e0",
+      "match": true
+    },
+    {
+      "source_identifier": "baselines/passive_adaptations.py",
+      "measurement_sha256": "0f312c628db8f87ed9b4a08a0b009ddc91871db1bccf4eca8628d5e6f820a6af",
+      "current_sha256": "0f312c628db8f87ed9b4a08a0b009ddc91871db1bccf4eca8628d5e6f820a6af",
+      "match": true
+    },
+    {
+      "source_identifier": "baselines/run_main_benchmark.py",
+      "measurement_sha256": "47208e0895cb258f57d8684b8a6c4bc384214421e6d45815e7c2b7323fe8e738",
+      "current_sha256": "47208e0895cb258f57d8684b8a6c4bc384214421e6d45815e7c2b7323fe8e738",
+      "match": true
+    },
+    {
+      "source_identifier": "baselines/test_passive_protocol.py",
+      "measurement_sha256": "d51aa7fda48c2238f8dde06e0ec6c1d7f6d0a45f9938df6b84bd7a1c5e4aaa40",
+      "current_sha256": "d51aa7fda48c2238f8dde06e0ec6c1d7f6d0a45f9938df6b84bd7a1c5e4aaa40",
+      "match": true
+    }
+  ],
+  "formal_driver": {
+    "role": "serial full-suite execution entry point",
+    "recorded_sha256": "5e3e3ab4ed36ff24fe442a9fc5695ed87233eeecece2f4c309cdaca26ddf93db",
+    "current_sha256": "5e3e3ab4ed36ff24fe442a9fc5695ed87233eeecece2f4c309cdaca26ddf93db",
+    "match": true
+  },
+  "public_result_hashes_match": true,
+  "published_result_fingerprints": {
+    "main_benchmark_5seed_full.jsonl": {
+      "sha256": "ee7f3ee9e4ddc8f5fb348935d8e7740c004f2ad9d241d01c068ed2674a09a2a4",
+      "bytes": 864748,
+      "matches_published_fingerprint": true
+    },
+    "crossleak_q_full.jsonl": {
+      "sha256": "689fdf4c926e8145f28039ebbb30d8d269608044dff9adb161c5d5075ce9b475",
+      "bytes": 2003763,
+      "matches_published_fingerprint": true
+    },
+    "ablation_sensitivity_full.json": {
+      "sha256": "75ff5a763112794a420938bd87ef843549e0b77c7b49c3a13c9e9423635675ef",
+      "bytes": 17717217,
+      "matches_published_fingerprint": true
+    },
+    "deep_mechanisms_full.json": {
+      "sha256": "072c56f070902f0ea5bc78d991eb29faaa3562749494f453189dc24b3bb976f2",
+      "bytes": 19274043,
+      "matches_published_fingerprint": true
+    },
+    "baseline_protocol_manifest.json": {
+      "sha256": "3e96eb0397804558129ec431c46aa209617e763eba3e6c3fe4cb7de3b6870f36",
+      "bytes": 8810,
+      "matches_published_fingerprint": true
+    }
+  },
+  "baseline_metric_pairs_compared": 300,
+  "scalar_metrics_compared": 1800,
+  "max_absolute_metric_difference": 0.0,
+  "main_aggregate_max_absolute_difference": 1.1102230246251565e-16,
+  "aggregate_std_ddof": 1,
+  "published_scenario_wins_verified": {
+    "NMI": 6,
+    "Acc": 9,
+    "Q_Acc": 0,
+    "Adv": 9,
+    "ECE": 4,
+    "Brier": 9
+  },
+  "input_receipts": 300,
+  "outer_fold_receipts": 180,
+  "receipt_scope": "recorded query-denominator study versus its common protected environment; outer-fold hashes matched to stored Full records; scalar metrics also compared to the original main benchmark",
+  "source_files_note": "identifiers locate local adapters for author verification; their executable code is not bundled; algorithm pseudocode and pinned configuration are public"
+}

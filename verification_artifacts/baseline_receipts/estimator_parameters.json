@@ -1,0 +1,70 @@
+{
+  "library": "scikit-learn",
+  "version": "1.9.1",
+  "example_seed": 42,
+  "execution_random_state": "current repetition seed (42..46)",
+  "estimator_parameters": {
+    "query_cluster": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 10,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "spectral_24": {
+      "algorithm": "randomized",
+      "n_components": 24,
+      "n_iter": 5,
+      "n_oversamples": 10,
+      "power_iteration_normalizer": "auto",
+      "random_state": 42,
+      "tol": 0.0
+    },
+    "range_spectral_8": {
+      "algorithm": "randomized",
+      "n_components": 8,
+      "n_iter": 5,
+      "n_oversamples": 10,
+      "power_iteration_normalizer": "auto",
+      "random_state": 42,
+      "tol": 0.0
+    },
+    "range_knn": {
+      "algorithm": "auto",
+      "leaf_size": 30,
+      "metric": "minkowski",
+      "metric_params": null,
+      "n_jobs": null,
+      "n_neighbors": 15,
+      "p": 2,
+      "weights": "distance"
+    },
+    "gradient_classifier": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": "auto",
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": 5,
+      "max_features": 1.0,
+      "max_iter": 80,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  }
+}

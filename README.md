@@ -149,6 +149,22 @@ The default configuration checks 540 strict gate folds, 540 cold counterfactual 
 
 Use a new or empty output directory; the script never overwrites existing outputs. Aggregate measurements and check counts are in [the nested-gating summary](results/nested_gating_diagnostic_summary.txt). The [Verification Supplement](docs/VERIFICATION_SUPPLEMENT.md) provides the artifact traceability matrix, comparator specifications and paired measurements.
 
+Recorded evidence is available directly in [verification_artifacts/](verification_artifacts/). Recompute all nested-gating tables and check the stored statistics, input receipts, outer-fold receipts and core fingerprints with one command; this step uses only the Python standard library and performs no model fitting:
+
+```bash
+python -B scripts/summarize_nested_gating_diagnostic.py --input verification_artifacts/nested_gating --check
+
+# Print Tables S1-S2 and the complete dataset-level scan
+python -B scripts/summarize_nested_gating_diagnostic.py --input verification_artifacts/nested_gating
+
+# Write a separate recomputed report
+python -B scripts/summarize_nested_gating_diagnostic.py --input verification_artifacts/nested_gating --output ../nested-gating-recomputed.txt
+```
+
+The evidence includes [45 paired seed records](verification_artifacts/nested_gating/per_seed/paired_metrics.csv), [recomputed tables](verification_artifacts/nested_gating/summary.txt), [runtime fingerprints](verification_artifacts/nested_gating/runtime_fingerprints.json), [300 protected-input matches](verification_artifacts/baseline_receipts/input_matches.csv) and [180 outer-fold matches](verification_artifacts/baseline_receipts/outer_fold_matches.csv). CSV accuracies retain their unit scale; the printed tables convert accuracies to percent and accuracy differences to percentage points. The runtime receipt identifies six inference dependencies that were byte-identical at publication and separately lists unused export wrappers with descriptive section-name differences; LF-content hashes support checkout normalization.
+
+The [Executed Baseline Adaptation Specification](docs/BASELINE_ADAPTATION_SPEC.md) provides source-derived algorithms, dimensions, complete estimator settings, calibration/query-readout rules and reimplementation pseudocode. The recorded fifth comparator is ALERT+OOF; the name Obfuscation-Aware has no established mapping to an executed method. Comparator executable code remains outside this repository. The [source/result consistency receipt](verification_artifacts/baseline_receipts/source_result_consistency.json) binds the inspected source hashes to the measured main table and preserves that naming distinction.
+
 The dependency study uses the untruncated response layer in both conditions, with the same query counts and paired response cardinalities. Redundant SQL and point-range predicates share a noisy latent category with error probability 0.22. Complementary Range handles are permuted within category, availability and anchor-status strata; anchor IDs and labels remain the same while joint dependence changes in both fitting and evaluation records. Categories are used only by this offline, semi-synthetic generator. Predictors and dynamic differencing receive protected observations and authorized anchors. The output reports actual single-view accuracy gaps and the one-percentage-point matching criterion; finite-sample fitting and numerical ties do not guarantee every pair meets it. This control is not natural-attribute validation.
 
 For Pancake, `queries` exports **Q_Acc (All Observed Events)** over **1,728 events** and **Q_Acc (Real Queries Only)** over **468 user-response events**, excluding 1,260 cover replays only from the evaluation denominator. Both scores use the same all-event query prediction vector; the generator's real/cover role is not an inference feature. The labels are synthetic predicate target categories or the ANN query-seed record category, rather than plaintext keyword identities. Other profiles have 468 events under both denominators.
